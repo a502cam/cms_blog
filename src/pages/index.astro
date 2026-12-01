@@ -1,18 +1,77 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const allPosts = Object.values(import.meta.glob('./posts/*.md', { eager: true }));
-const sortedPosts = allPosts.sort((a: any, b: any) => 
-  new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
+const postImports = import.meta.glob('./posts/*.md', { eager: true });
+const posts = Object.values(postImports).sort(
+  (a: any, b: any) =>
+    new Date(b.frontmatter.date || 0).getTime() - new Date(a.frontmatter.date || 0).getTime()
 );
 ---
-<BaseLayout title="الرئيسية - المدونة">
-  {sortedPosts.map((post: any) => (
-    <div class="card">
-      <h2><a href={post.url}>{post.frontmatter.title}</a></h2>
-      <div class="meta">{post.frontmatter.date} • {post.frontmatter.category || 'عام'}</div>
-      <p>{post.frontmatter.description}</p>
-      <a href={post.url}>اقرأ المزيد &larr;</a>
-    </div>
-  ))}
+
+<BaseLayout title="الرئيسية | مدونتي" description="أحدث المقالات والتدوينات العربية.">
+  <section class="posts-list">
+    {posts.map((post: any) => (
+      <article class="card">
+        <h2>
+          <a href={post.url}>{post.frontmatter.title}</a>
+        </h2>
+        {post.frontmatter.date && (
+          <time class="meta">
+            {new Date(post.frontmatter.date).toLocaleDateString('ar-SA', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            })}
+          </time>
+        )}
+        {post.frontmatter.description && <p>{post.frontmatter.description}</p>}
+      </article>
+    ))}
+  </section>
+
+  <style>
+    .posts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: #0f766e;
+    }
+
+    .card h2 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1.35rem;
+    }
+
+    .card h2 a {
+      color: #18181b;
+      text-decoration: none;
+    }
+
+    .card h2 a:hover {
+      color: #0f766e;
+    }
+
+    .meta {
+      display: block;
+      font-size: 0.88rem;
+      color: #71717a;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: #3f3f46;
+    }
+  </style>
 </BaseLayout>
