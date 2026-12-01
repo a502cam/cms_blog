@@ -139,4 +139,49 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://blog.a50
       footer {
         margin-top: 4rem;
         padding: 1.5rem 0;
-        border-top: 1px solid var(--
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+      }
+
+      /* تحسين العرض على شاشات الهواتف */
+      @media (max-width: 600px) {
+        body {
+          font-size: 16px;
+        }
+
+        h1 {
+          font-size: 1.55rem;
+          line-height: 1.4;
+        }
+
+        h2 {
+          font-size: 1.3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <a href="/" class="site-title">مدونتي</a>
+          <div class="nav-links">
+            <a href="/">الرئيسية</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="container">
+        جميع الحقوق محفوظة © {new Date().getFullYear()}
+      </div>
+    </footer>
+  </body>
+</html>
