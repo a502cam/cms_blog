@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allPosts = Object.values(import.meta.glob('./posts/*.md', { eager: true }));
+const sortedPosts = allPosts.sort((a: any, b: any) => 
+  new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
+);
+---
+<BaseLayout title="الرئيسية - المدونة">
+  {sortedPosts.map((post: any) => (
+    <div class="card">
+      <h2><a href={post.url}>{post.frontmatter.title}</a></h2>
+      <div class="meta">{post.frontmatter.date} • {post.frontmatter.category || 'عام'}</div>
+      <p>{post.frontmatter.description}</p>
+      <a href={post.url}>اقرأ المزيد &larr;</a>
+    </div>
+  ))}
+</BaseLayout>
