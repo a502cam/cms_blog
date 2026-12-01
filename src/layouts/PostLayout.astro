@@ -1,15 +1,75 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+
 const { frontmatter } = Astro.props;
+const isoDate = frontmatter.date ? new Date(frontmatter.date).toISOString() : undefined;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: frontmatter.title,
+  description: frontmatter.description || frontmatter.title,
+  datePublished: isoDate,
+  inLanguage: 'ar',
+};
 ---
-<BaseLayout title={frontmatter.title} description={frontmatter.description}>
-  <article class="card">
-    <h1>{frontmatter.title}</h1>
-    <div class="meta">
-      تاريخ النشر: {frontmatter.date} | التصنيف: {frontmatter.category || 'عام'}
+
+<BaseLayout
+  title={frontmatter.title}
+  description={frontmatter.description}
+  type="article"
+  publishedTime={isoDate}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <article class="post-card">
+    <header class="post-header">
+      <h1>{frontmatter.title}</h1>
+      {frontmatter.date && (
+        <time datetime={isoDate} class="post-date">
+          {new Date(frontmatter.date).toLocaleDateString('ar-SA', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          })}
+        </time>
+      )}
+    </header>
+
+    <div class="post-content">
+      <slot />
     </div>
-    <hr style="border-color: var(--border); margin: 20px 0;" />
-    <slot />
   </article>
-  <p><a href="/">&rarr; العودة إلى جميع المقالات</a></p>
+
+  <style>
+    .post-card {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .post-header {
+      background: transparent;
+      border-bottom: 1px solid #e4e4e7;
+      padding: 0 0 1rem 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .post-header h1 {
+      margin: 0 0 0.5rem 0;
+      line-height: 1.4;
+    }
+
+    .post-date {
+      color: #71717a;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .post-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
 </BaseLayout>
