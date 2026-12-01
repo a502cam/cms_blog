@@ -1,0 +1,24 @@
+backend:
+  name: github
+  repo: a502cam/cms_blog
+  branch: main
+
+locale: ar
+
+media_folder: public/images/posts
+public_folder: /images/posts
+
+collections:
+  - name: posts
+    label: المقالات
+    label_singular: مقال
+    folder: src/pages/posts
+    create: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: العنوان, name: title, widget: string, required: true }
+      - { label: الوصف, name: description, widget: text, required: false }
+      - { label: تاريخ النشر, name: date, widget: datetime, required: true }
+      - { label: المحتوى, name: body, widget: markdown, required: true }
