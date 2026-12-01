@@ -1,0 +1,15 @@
+---
+import BaseLayout from './BaseLayout.astro';
+const { frontmatter } = Astro.props;
+---
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+  <article class="card">
+    <h1>{frontmatter.title}</h1>
+    <div class="meta">
+      تاريخ النشر: {frontmatter.date} | التصنيف: {frontmatter.category || 'عام'}
+    </div>
+    <hr style="border-color: var(--border); margin: 20px 0;" />
+    <slot />
+  </article>
+  <p><a href="/">&rarr; العودة إلى جميع المقالات</a></p>
+</BaseLayout>
