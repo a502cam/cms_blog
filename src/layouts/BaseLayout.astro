@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title,
-  description = 'مدونة تقنية وشخصية باللغة العربية.',
+  description = 'مدونة شخصية وتقنية باللغة العربية على blog.a502.cam.',
   type = 'website',
   publishedTime,
 } = Astro.props;
@@ -33,7 +33,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://blog.a50
     <meta property="og:locale" content="ar_SA" />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 
-    <!-- خط عربي حديث ومريح للقراءة -->
+    <!-- خط IBM Plex Sans Arabic -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -114,7 +114,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://blog.a50
         min-height: 70vh;
       }
 
-      img, pre, table {
+      img,
+      pre,
+      table {
         max-width: 100%;
         height: auto;
       }
@@ -137,47 +139,4 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://blog.a50
       footer {
         margin-top: 4rem;
         padding: 1.5rem 0;
-        border-top: 1px solid var(--border);
-        color: var(--muted);
-        font-size: 0.9rem;
-        text-align: center;
-      }
-
-      /* تحسين العرض على شاشات الهواتف */
-      @media (max-width: 600px) {
-        body {
-          font-size: 16px;
-        }
-        h1 {
-          font-size: 1.55rem;
-          line-height: 1.4;
-        }
-        h2 {
-          font-size: 1.3rem;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="container">
-        <nav>
-          <a href="/" class="site-title">مدونتي</a>
-          <div class="nav-links">
-            <a href="/">الرئيسية</a>
-          </div>
-        </nav>
-      </div>
-    </header>
-
-    <main class="container">
-      <slot />
-    </main>
-
-    <footer>
-      <div class="container">
-        جميع الحقوق محفوظة © {new Date().getFullYear()}
-      </div>
-    </footer>
-  </body>
-</html>
+        border-top: 1px solid var(--
